@@ -20,6 +20,15 @@ final class Todo {
     var updatedAt: Date
     var registerDate: Date
 
+    var hotWT: Double {//湯量合計
+        get {
+            return mame / kosa * 100.0
+        }
+    }
+    var ArrayHotWT: [Double] {//３回それぞれの湯量
+        return [hotWT * 0.2, hotWT * 0.4, hotWT]
+    }
+
     // デフォルト付きで全プロパティを初期化する
     init(
         content: String = "新規",

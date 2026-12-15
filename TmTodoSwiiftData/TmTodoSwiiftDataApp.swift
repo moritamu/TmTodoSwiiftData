@@ -13,7 +13,7 @@ struct TmTodoSwiiftDataApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .modelContainer(for: Todo.self)
+                .modelContainer(for: DripData.self)
         }
     }
 }
