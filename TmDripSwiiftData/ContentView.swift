@@ -29,8 +29,6 @@ struct ContentView: View {
                     ForEach(dripDatas) { dripData in
                         VStack{
                             HStack(alignment: .top) {
-                                Image(systemName: "checkmark.seal.fill")
-                                    .opacity(dripData.isDone ? 1.0 : 0)
                                 Text("豆の種類：")
                                 Text("\(dripData.beansType)")
                             }
@@ -87,15 +85,8 @@ struct ContentView: View {
                             .font(.headline)
                     })
                      .disabled(textFieldInput.isEmpty)
-                    // 選択状態のときはdone切り替えを表示
+                    
                     if selectedDripData != nil {
-                        Button {
-                            toggleDone()
-                        } label: {
-                            Text("done切り替え")
-                        }
-                        .padding(.leading, 12)
-
                         Button("選択キャンセル") {
                             selectedDripData = nil
                             textFieldInput = ""
@@ -111,41 +102,24 @@ struct ContentView: View {
                 textFieldInput = ""
             }
             .navigationTitle("詳細（右）からも新規作成できる")
-            .navigationBarTitleDisplayMode(.inline) // ここを .inline にする
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .automatic) {
                     Button {
-//                        if selectedDripData != nil {
-//                            // 選択されている場合はそのまま詳細へ飛ぶフラグを立てる
-//                            navigateToDetail = true
-//                        } else {
-//                            // 選択されていない場合は新しく作ってから詳細へ飛ぶ
-//                            let newDripData = addAndReturn(content: "豆は")
-//                            selectedDripData = newDripData
-//                            navigateToDetail = true
-//                        }
                         if selectedDripData != nil {
-//                         選択されていない場合は新しく作ってから詳細へ飛ぶ
                             navigateToDetail = true
                         } else if textFieldInput == "" {
-//                            選択されて、テキスト入力がない
-                            let newDripData = addAndReturn(beansType: "豆は")
+                            let newDripData = addAndReturn(beansType: "豆は?")
                             selectedDripData = newDripData
                             navigateToDetail = true
                         } else {
-                            // 選択されて、テキスト入力がある・テキストで新規作成して詳細へ
-//                            let newDripData = addAndReturn(beansType: "豆は")
-//                            selectedDripData = newDripData
-//                            navigateToDetail = true
-                            let contentToSave = textFieldInput.isEmpty ? "豆は？" : textFieldInput
+                            let contentToSave = textFieldInput.isEmpty ? "豆は？？" : textFieldInput//これはいらない？Emptyでここに来ることはない
                             let newDripData = addAndReturn(beansType: contentToSave)
                             selectedDripData = newDripData
                             textFieldInput = ""
                             navigateToDetail = true
-
                         }
                     } label: {
-//                        選択されているかでボタンの表示を変える
                         Text((selectedDripData != nil) ? "詳細" : "新規作成")
                     }
                 }
@@ -178,12 +152,6 @@ struct ContentView: View {
     private func updateContent(dripData: DripData, newContent: String) {
         dripData.beansType = newContent
         dripData.updatedAt = Date()
-        try? context.save()
-    }
-
-    private func toggleDone() {
-        guard let selectedDripData else { return }
-        selectedDripData.isDone.toggle()
         try? context.save()
     }
 }

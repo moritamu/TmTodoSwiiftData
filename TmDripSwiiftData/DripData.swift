@@ -8,10 +8,21 @@
 import Foundation
 import SwiftData
 
+//  濃さをenumで定義
+enum DensityLevel: Double, CaseIterable,Identifiable {
+    case 薄い = 5.0
+    case 普通 = 6.0
+    case やや濃い = 7.0
+    case 濃い = 8.0
+
+    var id: Double { self.rawValue}
+    var label: String { String(describing: self)}
+    var value: Double { self.rawValue}
+}
+
 @Model
 final class DripData {
     var content: String
-    var isDone: Bool
     var mame: Double
     var kosa: Double
     var beansType: String
@@ -28,11 +39,15 @@ final class DripData {
     var ArrayHotWT: [Double] {//３回それぞれの湯量
         return [hotWT * 0.2, hotWT * 0.4, hotWT]
     }
+//      DensityLevel型の計算プロパティ　enumで定義したもの、数値と文字を関連付ける。こうするとPickerで簡単に選択できる。
+    var densityLevel: DensityLevel {
+        get { DensityLevel(rawValue: kosa) ?? .普通 }
+        set { kosa = newValue.rawValue }
+    }
 
     // デフォルト付きで全プロパティを初期化する
     init(
         content: String = "新規",
-        isDone: Bool = false,
         mame: Double = 12,
         kosa: Double = 6,
         beansType: String = "モカグジ",
@@ -42,7 +57,6 @@ final class DripData {
         registerDate: Date = .now
     ) {
         self.content = content
-        self.isDone = isDone
         self.mame = mame
         self.kosa = kosa
         self.beansType = beansType

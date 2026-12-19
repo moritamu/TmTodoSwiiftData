@@ -11,20 +11,20 @@
     ],
   },
   "files": [
-    { "kind": "folder", "path": "TmTodoSwiiftData", "target-membership": [ "TmTodoSwiiftData" ] },
+    { "kind": "folder", "path": "TmDripSwiiftData", "target-membership": [ "TmDripSwiiftData" ] },
     {
       "kind": "group",
       "name": "Products",
       "children": [
-        { "path": "<PRODUCTS>/TmTodoSwiiftData.app", "id": "466AA04730AEB95900662252", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/TmDripSwiiftData.app", "id": "466AA04730AEB95900662252", "type": "wrapper.application", "index": false },
       ],
     },
   ],
   "targets": [
     {
-      "name": "TmTodoSwiiftData",
+      "name": "TmDripSwiiftData",
       "id": "466AA04630AEB95900662252",
-      "product": "Products/TmTodoSwiiftData.app",
+      "product": "Products/TmDripSwiiftData.app",
       "product-type": "application",
       "build-phases": [
         "compile-sources",
@@ -49,7 +49,7 @@
           "@executable_path/Frameworks",
         ],
         "MARKETING_VERSION": "1.0",
-        "PRODUCT_BUNDLE_IDENTIFIER": "jp.ne.sannet.moris.TmTodoSwiiftData",
+        "PRODUCT_BUNDLE_IDENTIFIER": "jp.ne.sannet.moris.TmDripSwiiftData",
         "PRODUCT_NAME": "$(TARGET_NAME)",
         "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
         "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
